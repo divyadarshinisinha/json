@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Parse & Stringify</title>
+
+    <style>
+        body {
+            font-family: monospace;
+            font-size: 20px;
+        }
+
+        .json1 {
+            color: blue;
+            background-color: lightgray;
+            padding: 1rem 1.2rem;
+            max-width: fit-content;
+        }
+
+        .json2 {
+            color: green;
+            background-color: lightyellow;
+            padding: 1rem 1.2rem;
+            max-width: fit-content;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>What is JSON ?</h1>
+    <p id="demo1"></p>
+    <button onclick="jsonStringify(event)">Convert to String</button>
+    <p id="demo2"></p>
+    <button onclick="jsonParse(event)">Convert to Object</button>
+    <script>
+        let jsonObj = {
+            name: "John",
+            age: 30,
+            city: "New York"
+        };
+
+        function jsonStringify(event) {
+            event.preventDefault();
+            let jsonString = JSON.stringify(jsonObj);
+            document.getElementById("demo1").innerHTML = jsonString;
+             document.getElementById("demo1").classList.add("json1");
+        }
+
+        function jsonParse(event) {
+            event.preventDefault();
+            let jsonString = JSON.stringify(jsonObj);
+            let jsonParsed = JSON.parse(jsonString);
+            document.getElementById("demo2").innerHTML = `Name: ${jsonParsed.name}, Age: ${jsonParsed.age}, City: ${jsonParsed.city}`;
+            document.getElementById("demo2").classList.add("json2");
+        }
+    </script>
+    
+</body>
+</html>
